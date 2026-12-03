@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laravel 13 Upgrade Checker: افحص composer.json مجاناً | محمد هارون</title>
+<meta name="description" content="أداة Laravel مجانية: ألصق composer.json وشوف جاهزية مشروعك للترقية إلى Laravel 13 — قيد PHP، إصدار الـ framework، والحزم اللي محتاجة مراجعة. تعمل داخل متصفحك.">
+<link rel="canonical" href="https://mohamed-haroun.github.io/laravel-dev-tools/laravel-upgrade-checker/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Laravel 13 Upgrade Checker: افحص composer.json مجاناً | محمد هارون">
+<meta property="og:description" content="ألصق composer.json وشوف جاهزية مشروعك للترقية إلى Laravel 13. مجاني ويعمل في المتصفح.">
+<meta property="og:url" content="https://mohamed-haroun.github.io/laravel-dev-tools/laravel-upgrade-checker/">
+<meta name="theme-color" content="#14202b">
+<style>
+:root{--ink:#14202b;--mut:#51606d;--line:#dbe3ea;--bg:#f6f8fa;--brand:#0b6b4f;--brand2:#084c38;--bad:#b42318;--badbg:#fef3f2;--ok:#067647;--okbg:#ecfdf3;--warn:#a15c07;--warnbg:#fffaeb;--info:#175cd3;--infobg:#eff8ff}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden}pre,code{overflow-wrap:anywhere}
+body{margin:0;font:17px/1.75 "Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--brand)}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px}
+header.top{background:var(--ink);color:#fff}header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+header.top a{color:#fff;text-decoration:none;font-weight:700}header.top nav a{font-weight:400;opacity:.9;margin-inline-start:16px;font-size:15px}
+.hero{background:linear-gradient(180deg,#eef6f2,#fff);padding:34px 0 14px}
+h1{font-size:28px;line-height:1.35;margin:0 0 10px}h2{font-size:22px;margin:30px 0 10px}
+.lead{color:var(--mut);margin:0 0 12px;font-size:18px}
+.privacy{display:inline-block;background:var(--okbg);color:var(--ok);border:1px solid #abefc6;border-radius:8px;padding:6px 12px;font-size:15px;margin:4px 0 8px}
+textarea{width:100%;min-height:260px;border:1px solid var(--line);border-radius:10px;padding:12px;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;text-align:left;background:#fbfcfd}
+.row{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}
+button{font:inherit;font-size:16px;border-radius:8px;padding:9px 20px;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;font-weight:700}
+button.ghost{background:#fff;color:var(--brand)}
+button:hover{background:var(--brand2)}button.ghost:hover{background:var(--infobg);color:var(--info)}
+.check{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
+.check.red{border-color:#fecdca;background:var(--badbg)}
+.check.yellow{border-color:#fedf89;background:var(--warnbg)}
+.check.green{border-color:#abefc6;background:var(--okbg)}
+.check .t{font-weight:700;margin-bottom:4px}
+.check pre{direction:ltr;text-align:left;background:#0f1a24;color:#d7e3ee;border-radius:8px;padding:10px 12px;font-size:13.5px;overflow-x:auto;margin:8px 0}
+.summary{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--bg)}
+table.pkgs{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+table.pkgs td,table.pkgs th{border:1px solid var(--line);padding:7px 10px;text-align:right}
+table.pkgs code{direction:ltr;unicode-bidi:embed}
+.en{direction:ltr;text-align:left;color:var(--mut);font-size:14px}
+footer{background:var(--bg);border-top:1px solid var(--line);margin-top:36px;padding:22px 0 30px;color:var(--mut);font-size:15px}
+footer h2{font-size:18px;margin:0 0 8px;color:var(--ink)}
+footer ul{margin:6px 0;padding-inline-start:20px}
+.byline{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="https://mohamed-haroun.github.io/laravel-dev-tools/">محمد هارون | أدوات Laravel مجانية</a><nav><a href="../n-plus-one-detector/">كاشف N+1</a><a href="../migration-diagram/">مخطط الجداول</a><a href="../package-health/">صحة الحزم</a><a href="https://github.com/mohamed-haroun" lang="en">GitHub</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<h1>Laravel 13 Upgrade Checker</h1>
+<p class="lead">ألصق محتوى <code lang="en" dir="ltr">composer.json</code> بتاع مشروعك، والأداة تفحص القيود اللي ممكن توقف الترقية لـ Laravel 13 (اللي بيتطلب PHP 8.3 أو أعلى).</p>
+<p class="privacy">🔒 الفحص يتم داخل متصفحك. الملف لا يُرسل لأي خادم.</p>
+</div></section>
+<div class="wrap">
+<textarea id="inp" placeholder='{"require": {"php": "^8.2", "laravel/framework": "^11.0", ...}}' spellcheck="false"></textarea>
+<div class="row">
+<button id="go">افحص الجاهزية</button>
+<button class="ghost" id="sample">جرّب مثال Laravel 11</button>
+<button class="ghost" id="clear">امسح</button>
+</div>
+<div id="out"></div>
+
+<h2>حدود الفحص</h2>
+<p>الأداة بتقرأ القيود المكتوبة في composer.json وتحللها محلياً. دي قراءة مبدئية: الإجابة النهائية بيجيبها Composer نفسه على جهازك بالأمر <code lang="en" dir="ltr">composer why-not laravel/framework ^13.0</code> بعد ما تعدّل القيد، لأن توافق كل حزمة بيعتمد على إصداراتها المنشورة فعلاً على Packagist. معلومة PHP 8.3+ لـ Laravel 13 من <a href="https://laravel.com/docs/13.x/deployment">التوثيق الرسمي</a>.</p>
+<p class="en" lang="en">Free Laravel 13 upgrade readiness checker by Mohamed Haroun. Paste composer.json to review your PHP constraint, framework version and package pins before upgrading. Runs entirely in your browser.</p>
+</div>
+</main>
+<footer><div class="wrap">
+<h2>من صنع محمد هارون</h2>
+<p>مطور Laravel backend من مصر. أدوات تانية: <a href="https://mohamed-haroun.github.io/laravel-dev-tools/">كل الأدوات</a>.</p>
+<ul>
+<li><a href="https://github.com/mohamed-haroun" lang="en">GitHub: mohamed-haroun</a></li>
+<li><a href="https://www.linkedin.com/in/mohamed-haroun-673b67122" lang="en">LinkedIn</a></li>
+<li><a href="https://mohamedharoun.gumroad.com/l/laravel-fatoora">باكدج laravel-fatoora: تكامل ZATCA المرحلة الثانية لـ Laravel</a></li>
+<li><a href="https://mohamedharoun.gumroad.com/l/matjari-laravel">Matjari: كيت متجر Laravel عربي جاهز</a></li>
+</ul>
+<p class="byline">أداة مجانية. لو وفّرت عليك وقت، شاركها مع مطور تاني.</p>
+</div></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const TARGET_PHP=[8,3,0];
+const TARGET_FW_MAJOR=13;
+
+function cmp(a,b){for(let i=0;i<3;i++){if(a[i]!==b[i])return a[i]-b[i];}return 0;}
+function parseVer(s){
+  const m=String(s).match(/(\d+)(?:\.(\d+))?(?:\.(\d+))?/);
+  if(!m)return null;
+  return [+m[1],+(m[2]||0),+(m[3]||0)];
+}
+function tokenOk(tok,v){
+  tok=tok.trim();
+  if(!tok||tok==="*")return true;
+  let m;
+  if(m=tok.match(/^\^(\d+(?:\.\d+){0,2})$/)){const b=parseVer(m[1]);return cmp(v,b)>=0&&v[0]<b[0]+(b[0]>0?1:0)||cmp(v,b)>=0&&b[0]===0&&v[0]===0&&v[1]<b[1]+1;}
+  if(m=tok.match(/^~(\d+(?:\.\d+){0,2})$/)){
+    const b=parseVer(m[1]);
+    const parts=m[1].split(".").length;
+    if(cmp(v,b)<0)return false;
+    if(parts>=2)return v[0]===b[0]&&v[1]<b[1]+1;
+    return v[0]<b[0]+1;
+  }
+  if(m=tok.match(/^(\d+(?:\.\d+){0,2})\.\*$/)){
+    const b=parseVer(m[1]+".0");
+    const parts=m[1].split(".").length;
+    if(parts===1)return v[0]===b[0];
+    return v[0]===b[0]&&v[1]===b[1];
+  }
+  if(m=tok.match(/^(>=|<=|>|<|=)?\s*(\d+(?:\.\d+){0,2})$/)){
+    const op=m[1]||"=",b=parseVer(m[2]);
+    const c=cmp(v,b);
+    if(op===">=")return c>=0;
+    if(op===">")return c>0;
+    if(op==="<=")return c<=0;
+    if(op==="<")return c<0;
+    if(op==="=")return c===0;
+  }
+  return true; // unknown token: don't fail on it
+}
+function allows(constraint,ver){
+  const ors=String(constraint).split("||");
+  return ors.some(group=>{
+    const toks=group.split(/[, ]+/).filter(Boolean);
+    return toks.every(t=>tokenOk(t,ver));
+  });
+}
+function majorOf(constraint){
+  const m=String(constraint).match(/(\d+)/);
+  return m?+m[1]:null;
+}
+function isPinned(c){
+  return /^\d+\.\d+(\.\d+)?$/.test(String(c).trim());
+}
+
+function render(){
+  const text=$("inp").value;
+  const out=$("out");
+  out.innerHTML="";
+  if(!text.trim()){out.innerHTML='<div class="summary">ألصق composer.json الأول.</div>';return;}
+  let j;
+  try{j=JSON.parse(text);}catch(e){out.innerHTML='<div class="summary">الملف مش JSON سليم: '+esc(e.message)+"</div>";return;}
+  const req=Object.assign({},j.require||{});
+  const reqDev=j["require-dev"]||{};
+  let html="";
+  let blockers=0,reviews=0;
+
+  // 1. PHP
+  const phpC=req["php"];
+  if(!phpC){
+    html+='<div class="check yellow"><div class="t">⚠️ مفيش قيد php في require</div>Laravel 13 محتاج PHP 8.3+. من غير قيد واضح ممكن تتفاجأ على السيرفر. ضيف <code lang="en" dir="ltr">"php": "^8.3"</code>.</div>';
+    reviews++;
+  }else if(allows(phpC,TARGET_PHP)){
+    html+='<div class="check green"><div class="t">✅ قيد PHP ('+esc(phpC)+') بيسمح بـ 8.3</div>متطلب Laravel 13 الأساسي متحقق من ناحية القيد. تأكد إن السيرفر نفسه شغال على 8.3+.</div>';
+  }else{
+    html+='<div class="check red"><div class="t">⛔ قيد PHP ('+esc(phpC)+') لا يسمح بـ 8.3</div>Laravel 13 محتاج PHP 8.3 أو أعلى. عدّل القيد لـ <code lang="en" dir="ltr">"php": "^8.3"</code> وحدّث بيئة التشغيل.</div>';
+    blockers++;
+  }
+
+  // 2. framework
+  const fwC=req["laravel/framework"]||req["laravel/lumen"];
+  if(!fwC){
+    html+='<div class="check yellow"><div class="t">⚠️ ملقيتش laravel/framework في require</div>تأكد إنك لاصق composer.json بتاع مشروع Laravel.</div>';
+    reviews++;
+  }else{
+    const maj=majorOf(fwC);
+    if(maj===TARGET_FW_MAJOR&&allows(fwC,[13,0,0])){
+      html+='<div class="check green"><div class="t">✅ المشروع أصلاً على Laravel 13 ('+esc(fwC)+")</div>مفيش ترقية مطلوبة هنا.</div>";
+    }else if(allows(fwC,[13,0,0])){
+      html+='<div class="check green"><div class="t">✅ قيد الـ framework ('+esc(fwC)+') بيسمح بالإصدار 13</div>شغّل <code lang="en" dir="ltr">composer update</code> وراجع الـ tests.</div>';
+    }else{
+      html+='<div class="check red"><div class="t">⛔ قيد الـ framework ('+esc(fwC)+') مثبّت على الإصدار '+(maj??"?")+'</div>للترقية: خليه <code lang="en" dir="ltr">"laravel/framework": "^13.0"</code> ثم شغّل <code lang="en" dir="ltr">composer update</code> وراجع <a href="https://laravel.com/docs/13.x/upgrade">دليل الترقية الرسمي</a>.</div>';
+      blockers++;
+    }
+  }
+
+  // 3. packages table
+  const names=Object.keys(req).filter(n=>n!=="php"&&!n.startsWith("ext-")&&n!=="laravel/framework"&&n!=="laravel/lumen");
+  if(names.length){
+    let rows="";
+    for(const n of names){
+      const c=req[n];
+      let status="",cls="";
+      if(isPinned(c)){status="مثبّت بإصدار ثابت — غالباً هيمنع الترقية";cls="red";blockers++;}
+      else if(/^~/.test(c)){status="قيد ~ ضيق — راجع توافقه مع v13";cls="yellow";reviews++;}
+      else if(/^(laravel|livewire|filamentphp|inertiajs|spatie)\//.test(n)){status="حزمة من منظومة Laravel — تأكد إن ليها إصدار بيدعم v13";cls="yellow";reviews++;}
+      else{status="قيد مرن — غالباً كويس، بس التأكيد بـ composer";cls="";}
+      const style=cls?(cls==="red"?' style="color:var(--bad)"':' style="color:var(--warn)"'):"";
+      rows+="<tr><td><code>"+esc(n)+"</code></td><td><code>"+esc(c)+"</code></td><td"+style+">"+status+"</td></tr>";
+    }
+    html+='<h2 style="margin-top:22px">الحزم ('+names.length+")</h2><table class=\"pkgs\"><tr><th>الحزمة</th><th>القيد</th><th>التقييم</th></tr>"+rows+"</table>";
+  }
+
+  // dev deps quick note
+  const devNames=Object.keys(reqDev).filter(n=>/phpunit|pestphp|laravel\/(pint|sail|pail|tinker)/.test(n));
+  if(devNames.length){
+    html+='<div class="summary">أدوات التطوير اللي محتاجة مراجعة توافق مع v13: '+devNames.map(n=>"<code>"+esc(n)+"</code>").join("، ")+".</div>";
+  }
+
+  // verdict + next steps
+  let verdict;
+  if(blockers===0&&reviews===0)verdict='<div class="check green"><div class="t">✅ شكلها جاهزة</div>مفيش عوائق واضحة من composer.json. الخطوة الجاية على جهازك:<pre>composer require "laravel/framework:^13.0" --update-with-dependencies\ncomposer test  # أو اختباراتك</pre></div>';
+  else if(blockers===0)verdict='<div class="check yellow"><div class="t">🟡 جاهزة مع مراجعات</div>مفيش عائق مؤكد، لكن في '+reviews+' نقطة تراجعها. على جهازك:<pre>composer why-not laravel/framework ^13.0</pre>هيطلعلك بالظبط أنهي حزمة مانعة الترقية.</div>';
+  else verdict='<div class="check red"><div class="t">⛔ في '+blockers+' عائق</div>ظبّط النقط الحمراء فوق، وبعدين على جهازك:<pre>composer why-not laravel/framework ^13.0</pre>عشان تشوف باقي السلسلة.</div>';
+  html=verdict+html;
+  out.innerHTML=html;
+}
+$("go").onclick=render;
+$("clear").onclick=()=>{$("inp").value="";$("out").innerHTML="";};
+$("sample").onclick=()=>{
+  $("inp").value=JSON.stringify({
+    name:"acme/store",
+    require:{
+      php:"^8.2",
+      "laravel/framework":"^11.0",
+      "laravel/sanctum":"^4.0",
+      "spatie/laravel-permission":"^6.0",
+      "guzzlehttp/guzzle":"^7.8",
+      "maatwebsite/excel":"3.1.58"
+    },
+    "require-dev":{
+      "phpunit/phpunit":"^10.5",
+      "laravel/pint":"^1.13"
+    }
+  },null,2);
+  render();
+};
+</script>
+</body></html>
