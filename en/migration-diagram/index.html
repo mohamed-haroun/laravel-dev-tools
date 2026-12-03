@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laravel Migration Diagram + MySQL to Migration Converter | Mohamed Haroun</title>
+<meta name="description" content="Free Laravel tool: turn migration files into an ER diagram (SVG or Mermaid) with index and relationship warnings, or convert a MySQL CREATE TABLE dump into ready migrations. Runs in your browser.">
+<link rel="canonical" href="https://mohamed-haroun.github.io/laravel-dev-tools/en/migration-diagram/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Laravel Migration Diagram + MySQL to Migration Converter | Mohamed Haroun">
+<meta property="og:description" content="Turn migrations into an ER diagram with Mermaid export, or a MySQL dump into migrations. Free and runs in your browser.">
+<meta property="og:url" content="https://mohamed-haroun.github.io/laravel-dev-tools/en/migration-diagram/">
+<link rel="alternate" hreflang="ar" href="https://mohamed-haroun.github.io/laravel-dev-tools/migration-diagram/">
+<link rel="alternate" hreflang="en" href="https://mohamed-haroun.github.io/laravel-dev-tools/en/migration-diagram/">
+<meta name="theme-color" content="#14202b">
+<style>
+:root{--ink:#14202b;--mut:#51606d;--line:#dbe3ea;--bg:#f6f8fa;--brand:#0b6b4f;--brand2:#084c38;--bad:#b42318;--badbg:#fef3f2;--ok:#067647;--okbg:#ecfdf3;--warn:#a15c07;--warnbg:#fffaeb;--info:#175cd3;--infobg:#eff8ff}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden}pre,code{overflow-wrap:anywhere}
+body{margin:0;font:17px/1.75 "Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--brand)}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px}
+header.top{background:var(--ink);color:#fff}header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+header.top a{color:#fff;text-decoration:none;font-weight:700}header.top nav a{font-weight:400;opacity:.9;margin-inline-start:16px;font-size:15px}
+.hero{background:linear-gradient(180deg,#eef6f2,#fff);padding:34px 0 14px}
+h1{font-size:28px;line-height:1.35;margin:0 0 10px}h2{font-size:22px;margin:30px 0 10px}
+.lead{color:var(--mut);margin:0 0 12px;font-size:18px}
+.privacy{display:inline-block;background:var(--okbg);color:var(--ok);border:1px solid #abefc6;border-radius:8px;padding:6px 12px;font-size:15px;margin:4px 0 8px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:18px 0 14px;flex-wrap:wrap}
+.tab{font:inherit;font-size:16px;border:1px solid var(--line);border-bottom:0;background:var(--bg);padding:9px 18px;border-radius:8px 8px 0 0;cursor:pointer;color:var(--mut)}
+.tab[aria-selected=true]{background:#fff;color:var(--ink);font-weight:700;position:relative;top:1px}
+.tab:hover{background:var(--infobg)}
+textarea{width:100%;min-height:240px;border:1px solid var(--line);border-radius:10px;padding:12px;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;text-align:left;background:#fbfcfd}
+.row{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}
+button{font:inherit;font-size:16px;border-radius:8px;padding:9px 20px;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;font-weight:700}
+button.ghost{background:#fff;color:var(--brand)}
+button:hover{background:var(--brand2)}button.ghost:hover{background:var(--infobg);color:var(--info)}
+.diagram-wrap{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:#fff;overflow:auto;direction:ltr}
+.summary{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--bg)}
+.warn-box{border:1px solid #fedf89;background:var(--warnbg);color:#7a4b06;border-radius:12px;padding:12px 16px;margin:12px 0;font-size:15px}
+.err-box{border:1px solid #fecdca;background:var(--badbg);color:var(--bad);border-radius:12px;padding:12px 16px;margin:12px 0;font-size:15px}
+pre.codeout{direction:ltr;text-align:left;background:#0f1a24;color:#d7e3ee;border-radius:8px;padding:12px 14px;font-size:13px;overflow-x:auto;margin:8px 0;white-space:pre}
+.ar{direction:rtl;text-align:right;color:var(--mut);font-size:14px}
+footer{background:var(--bg);border-top:1px solid var(--line);margin-top:36px;padding:22px 0 30px;color:var(--mut);font-size:15px}
+footer h2{font-size:18px;margin:0 0 8px;color:var(--ink)}
+footer ul{margin:6px 0;padding-inline-start:20px}
+.byline{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="https://mohamed-haroun.github.io/laravel-dev-tools/en/">Mohamed Haroun | Free Laravel Tools</a><nav><a href="../n-plus-one-detector/">N+1 Detector</a><a href="../laravel-upgrade-checker/">Upgrade Checker</a><a href="../package-health/">Package Health</a><a href="../../migration-diagram/" hreflang="ar" lang="ar">العربية</a><a href="https://github.com/mohamed-haroun">GitHub</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<h1>Laravel Migration Diagram and MySQL Converter</h1>
+<p class="lead">Two tabs: the first turns migration files into an ER diagram with Mermaid export and schema warnings, the second turns a MySQL CREATE TABLE dump into migration code.</p>
+<p class="privacy">🔒 All conversion runs inside your browser. Your code is never sent to a server.</p>
+</div></section>
+<div class="wrap">
+<div class="tabs" role="tablist">
+<button class="tab" id="tab1" role="tab" aria-selected="true" onclick="showTab(1)">🗺️ Migrations → Diagram</button>
+<button class="tab" id="tab2" role="tab" aria-selected="false" onclick="showTab(2)">🔁 MySQL dump → Migrations</button>
+</div>
+
+<section id="panel1">
+<textarea id="inp" placeholder="Paste your Laravel migration files here..." spellcheck="false"></textarea>
+<div class="row">
+<button id="go">Draw the diagram</button>
+<button class="ghost" id="sample">Try an example</button>
+<button class="ghost" id="clear">Clear</button>
+</div>
+<div id="out"></div>
+<h2>The commands the tool understands</h2>
+<p><code>id, string, text, integer, bigInteger, boolean, date, dateTime, timestamp, decimal, float, json, enum, foreignId, foreignIdFor, foreign, morphs, nullableMorphs, timestamps, softDeletes, rememberToken</code>. Relationships are inferred from <code>foreignId('user_id')-&gt;constrained()</code> or <code>-&gt;constrained('users')</code> or <code>foreignIdFor(User::class)</code>.</p>
+</section>
+
+<section id="panel2" hidden>
+<textarea id="sqlinp" placeholder="Paste a MySQL dump (CREATE TABLE statements) here..." spellcheck="false"></textarea>
+<div class="row">
+<button id="sqlgo">Convert to Migrations</button>
+<button class="ghost" id="sqlsample">Try an example</button>
+<button class="ghost" id="sqlclear">Clear</button>
+</div>
+<div id="sqlout"></div>
+<h2>The limits of the converter</h2>
+<p>The converter understands the common types: <code>varchar, char, text, mediumtext, longtext, int, bigint, smallint, tinyint, boolean, decimal, float, double, date, datetime, timestamp, time, json, enum</code> with NULL, default values, unique constraints and foreign keys. The output is a strong starting point: <b>review it before running</b>, especially varchar lengths, decimal precision and special types.</p>
+</section>
+
+<p class="ar" lang="ar">أدوات Laravel migration مجانية من محمد هارون: ارسم ملفات الـ migration كمخطط ER (SVG + Mermaid export) مع تحذيرات الـ indexes والعلاقات، أو حوّل MySQL dump إلى Laravel migrations. يعمل بالكامل داخل متصفحك.</p>
+</div>
+</main>
+<footer><div class="wrap">
+<h2>Made by Mohamed Haroun</h2>
+<p>A Laravel backend developer from Egypt. More tools: <a href="https://mohamed-haroun.github.io/laravel-dev-tools/en/">all the tools</a>.</p>
+<ul>
+<li><a href="https://github.com/mohamed-haroun">GitHub: mohamed-haroun</a></li>
+<li><a href="https://www.linkedin.com/in/mohamed-haroun-673b67122">LinkedIn</a></li>
+<li><a href="https://mohamedharoun.gumroad.com/l/laravel-fatoora">laravel-fatoora package: ZATCA phase-2 e-invoicing for Laravel</a></li>
+<li><a href="https://mohamedharoun.gumroad.com/l/matjari-laravel">Matjari: a ready Arabic Laravel store kit</a></li>
+</ul>
+<p class="byline">A free tool. If it saves you time, share it with another developer.</p>
+</div></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function showTab(n){
+  $("panel1").hidden=n!==1;$("panel2").hidden=n!==2;
+  $("tab1").setAttribute("aria-selected",n===1?"true":"false");
+  $("tab2").setAttribute("aria-selected",n===2?"true":"false");
+}
+if(location.hash==="#mysql")showTab(2);
+function snake(s){return s.replace(/([a-z0-9])([A-Z])/g,"$1_$2").toLowerCase();}
+function plural(s){
+  if(/ies$/.test(s))return s;
+  if(/y$/.test(s)&&!/[aeiou]y$/.test(s))return s.slice(0,-1)+"ies";
+  if(/(s|x|z|ch|sh)$/.test(s))return s+"es";
+  return s+"s";
+}
+
+/* ---------- Tab 1: migrations -> diagram ---------- */
+function parseMigrations(text){
+  const tables=new Map();
+  const rels=[];
+  const warns=[];
+  const re=/Schema::create\(\s*['"]([\w.]+)['"]\s*,\s*function\s*\([^)]*\)\s*\{([\s\S]*?)\}\s*\);/g;
+  let m;
+  while((m=re.exec(text))){
+    const name=m[1], body=m[2];
+    const cols=[];
+    for(let line of body.split(";")){
+      line=line.trim();
+      if(!line)continue;
+      let cm=line.match(/\$table->(\w+)\s*\(([^)]*)\)([\s\S]*)/);
+      if(!cm)continue;
+      const method=cm[1], args=cm[2], tail=cm[3]||"";
+      const argName=(args.match(/['"]([\w]+)['"]/)||[])[1];
+      if(method==="id"){cols.push({name:argName||"id",type:"bigint unsigned",pk:true});continue;}
+      if(method==="timestamps"){cols.push({name:"created_at",type:"timestamp"},{name:"updated_at",type:"timestamp"});continue;}
+      if(method==="softDeletes"){cols.push({name:"deleted_at",type:"timestamp"});continue;}
+      if(method==="rememberToken"){cols.push({name:"remember_token",type:"string"});continue;}
+      if(method==="morphs"||method==="nullableMorphs"){
+        const base=argName||"model";
+        cols.push({name:base+"_type",type:"string"});
+        cols.push({name:base+"_id",type:"bigint unsigned"});
+        continue;
+      }
+      if(method==="foreignId"){
+        const col=argName;
+        cols.push({name:col,type:"bigint unsigned",fk:true});
+        const base=col.replace(/_id$/,"");
+        let target=plural(base);
+        const ct=tail.match(/constrained\(\s*['"]([\w.]+)['"]/);
+        if(ct)target=ct[1];
+        if(/constrained\s*\(/.test(tail)){rels.push({from:name,fromCol:col,to:target});}
+        else{warns.push("Table '"+name+"': column "+col+" is a foreignId without ->constrained(), which means no FK constraint in the database. If that is intentional, ignore this; otherwise add constrained().");}
+        continue;
+      }
+      if(method==="foreignIdFor"){
+        const cls=(args.match(/([\w\\]+)::class/)||[])[1];
+        if(cls){
+          const short=cls.split("\\").pop();
+          const col=snake(short)+"_id";
+          cols.push({name:col,type:"bigint unsigned",fk:true});
+          if(/constrained\s*\(/.test(tail)){rels.push({from:name,fromCol:col,to:plural(snake(short))});}
+          else{warns.push("Table '"+name+"': foreignIdFor("+short+") without ->constrained().");}
+        }
+        continue;
+      }
+      if(method==="foreign"){
+        const col=argName;
+        const on=(tail.match(/->on\(\s*['"]([\w.]+)['"]/)||[])[1];
+        if(col&&on){rels.push({from:name,fromCol:col,to:on});}
+        continue;
+      }
+      if(method==="enum"){
+        cols.push({name:argName,type:"enum"});
+        warns.push("Table '"+name+"': column "+argName+" is an enum. Changing its values later needs a migration with a raw statement in MySQL. If the values will grow often, consider a separate table.");
+        continue;
+      }
+      if(method==="index"||method==="unique"||method==="primary"){continue;}
+      if(argName){
+        cols.push({name:argName,type:method});
+        if((method==="string"||method==="char")&&/email/.test(argName)&&!/unique/.test(tail)&&!/index/.test(tail)){
+          // only a soft hint
+        }
+      }
+    }
+    if(!cols.some(c=>c.pk)){
+      warns.push("Table '"+name+"': no \$table->id() found — make sure there is a primary key.");
+    }
+    if(!cols.some(c=>c.name==="created_at")){
+      warns.push("Table '"+name+"': no \$table->timestamps(). If the table has an Eloquent model you will need them, or disable \$timestamps in the model.");
+    }
+    tables.set(name,{name:name,cols:cols});
+  }
+  // relationship warnings
+  for(const r of rels){
+    const t=tables.get(r.from);
+    if(t&&!t.cols.some(c=>c.name===r.fromCol)){
+      // column implied by foreign() on existing column; fine
+    }
+  }
+  return {tables:[...tables.values()],rels,warns};
+}
+function layout(tables){
+  const W=240,ROW=24,HEAD=34,GAPX=60,GAPY=50;
+  const n=tables.length;
+  const perRow=Math.max(1,Math.ceil(Math.sqrt(n*(16/10))));
+  tables.forEach((t,i)=>{
+    t.w=W;
+    t.h=HEAD+t.cols.length*ROW+10;
+    t.x=(i%perRow)*(W+GAPX);
+    t.y=Math.floor(i/perRow)*(260+GAPY);
+  });
+  return {W,ROW,HEAD};
+}
+function renderSvg(parsed){
+  const tables=parsed.tables;
+  if(!tables.length)return null;
+  const {W,ROW,HEAD}=layout(tables);
+  const maxX=Math.max(...tables.map(t=>t.x+t.w))+20;
+  const maxY=Math.max(...tables.map(t=>t.y+t.h))+20;
+  const byName=new Map(tables.map(t=>[t.name,t]));
+  let svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+maxX+'" height="'+maxY+'" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13">';
+  svg+='<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b6b4f"/></marker></defs>';
+  for(const r of parsed.rels){
+    const a=byName.get(r.from), b=byName.get(r.to);
+    if(!a||!b)continue;
+    const ai=a.cols.findIndex(c=>c.name===r.fromCol);
+    const ax=a.x+a.w, ay=a.y+HEAD+(ai>=0?ai*ROW+ROW/2:a.h/2);
+    const bx=b.x, by=b.y+HEAD/2;
+    const mx=(ax+bx)/2;
+    svg+='<path d="M'+ax+','+ay+' C'+mx+','+ay+' '+mx+','+by+' '+bx+','+by+'" fill="none" stroke="#0b6b4f" stroke-width="1.6" marker-end="url(#arr)"/>';
+    svg+='<text x="'+((ax+bx)/2)+'" y="'+((ay+by)/2-6)+'" fill="#0b6b4f" font-size="11" text-anchor="middle">'+esc(r.fromCol)+'</text>';
+  }
+  for(const t of tables){
+    svg+='<g>';
+    svg+='<rect x="'+t.x+'" y="'+t.y+'" width="'+t.w+'" height="'+t.h+'" rx="8" fill="#ffffff" stroke="#dbe3ea"/>';
+    svg+='<rect x="'+t.x+'" y="'+t.y+'" width="'+t.w+'" height="'+HEAD+'" rx="8" fill="#14202b"/>';
+    svg+='<rect x="'+t.x+'" y="'+(t.y+HEAD-8)+'" width="'+t.w+'" height="8" fill="#14202b"/>';
+    svg+='<text x="'+(t.x+t.w/2)+'" y="'+(t.y+HEAD/2+5)+'" fill="#ffffff" font-weight="bold" font-size="14" text-anchor="middle">'+esc(t.name)+'</text>';
+    t.cols.forEach((c,i)=>{
+      const ry=t.y+HEAD+i*ROW;
+      if(i>0)svg+='<line x1="'+t.x+'" y1="'+ry+'" x2="'+(t.x+t.w)+'" y2="'+ry+'" stroke="#eef2f5"/>';
+      let label=(c.pk?"🔑 ":c.fk?"🔗 ":"")+c.name;
+      svg+='<text x="'+(t.x+10)+'" y="'+(ry+ROW/2+4)+'" fill="'+(c.fk?"#0b6b4f":"#14202b")+'">'+esc(label)+'</text>';
+      svg+='<text x="'+(t.x+t.w-10)+'" y="'+(ry+ROW/2+4)+'" fill="#8494a3" font-size="11" text-anchor="end">'+esc(c.type)+'</text>';
+    });
+    svg+='</g>';
+  }
+  svg+='</svg>';
+  return svg;
+}
+function toMermaid(parsed){
+  const byName=new Set(parsed.tables.map(t=>t.name));
+  let out="erDiagram";
+  for(const r of parsed.rels){
+    if(!byName.has(r.from)||!byName.has(r.to))continue;
+    out+="\n  "+r.to+" ||--o{ "+r.from+" : \""+r.fromCol+"\"";
+  }
+  for(const t of parsed.tables){
+    out+="\n  "+t.name+" {";
+    for(const c of t.cols){
+      let ty=c.type.replace(/\s+/g,"_");
+      out+="\n    "+ty+" "+c.name+(c.pk?" PK":c.fk?" FK":"");
+    }
+    out+="\n  }";
+  }
+  return out;
+}
+function render(){
+  const text=$("inp").value;
+  const out=$("out");
+  out.innerHTML="";
+  if(!text.trim()){out.innerHTML='<div class="summary">Paste a migration file first.</div>';return;}
+  const parsed=parseMigrations(text);
+  if(!parsed.tables.length){
+    out.innerHTML='<div class="err-box">Found no Schema::create in what you pasted. Make sure you are pasting complete migration files.</div>';
+    return;
+  }
+  const missing=parsed.rels.filter(r=>!parsed.tables.some(t=>t.name===r.to));
+  let html='<div class="summary">Tables: <b>'+parsed.tables.length+'</b> — relationships: <b>'+parsed.rels.length+'</b></div>';
+  if(missing.length){
+    html+='<div class="warn-box">⚠️ Relationships pointing to tables that are not in what you pasted: '+missing.map(r=>esc(r.to)).join(", ")+'. Paste their migrations too so they appear.</div>';
+  }
+  for(const w of parsed.warns){
+    html+='<div class="warn-box">⚠️ '+esc(w)+"</div>";
+  }
+  const svg=renderSvg(parsed);
+  html+='<div class="diagram-wrap">'+svg+'</div>';
+  const mer=toMermaid(parsed);
+  html+='<h2 style="margin-top:18px">Mermaid version</h2><p style="color:var(--mut);font-size:15px;margin:4px 0">Paste it into any editor that supports Mermaid (GitHub README, Notion, mermaid.live) and it will render as an ER diagram.</p><pre class="codeout" id="mermaidOut">'+esc(mer)+'</pre><div class="row"><button class="ghost" onclick="copyMermaid()">Copy the Mermaid</button></div>';
+  out.innerHTML=html;
+  window.__mermaid=mer;
+}
+function copyMermaid(){
+  navigator.clipboard.writeText(window.__mermaid||"").then(()=>{alert("Copied ✅");},()=>{alert("Could not copy automatically — select the text and copy it manually");});
+}
+$("go").onclick=render;
+$("clear").onclick=()=>{$("inp").value="";$("out").innerHTML="";};
+$("sample").onclick=()=>{
+  $("inp").value=[
+"Schema::create('users', function (Blueprint $table) {",
+"    $table->id();",
+"    $table->string('name');",
+"    $table->string('email')->unique();",
+"    $table->timestamp('email_verified_at')->nullable();",
+"    $table->string('password');",
+"    $table->rememberToken();",
+"    $table->timestamps();",
+"});",
+"",
+"Schema::create('posts', function (Blueprint $table) {",
+"    $table->id();",
+"    $table->foreignId('user_id')->constrained()->cascadeOnDelete();",
+"    $table->foreignId('category_id')->nullable()->constrained();",
+"    $table->string('title');",
+"    $table->text('body');",
+"    $table->enum('status', ['draft', 'published']);",
+"    $table->timestamps();",
+"});",
+"",
+"Schema::create('categories', function (Blueprint $table) { $table->id(); $table->string('name'); $table->timestamps(); });",
+"",
+"Schema::create('comments', function (Blueprint $table) {",
+"    $table->id();",
+"    $table->foreignIdFor(App\\Models\\Post::class)->constrained();",
+"    $table->foreignId('user_id')->constrained();",
+"    $table->foreignId('parent_id');",
+"    $table->text('body');",
+"    $table->timestamps();",
+"});"
+  ].join("\n");
+  render();
+};
+
+/* ---------- Tab 2: MySQL dump -> migrations ---------- */
+function splitTop(s,sep){
+  const parts=[];let depth=0,cur="",q=null;
+  for(const ch of s){
+    if(q){cur+=ch;if(ch===q)q=null;continue;}
+    if(ch==="'"||ch==='"'||ch==="`"){q=ch;cur+=ch;continue;}
+    if(ch==="(")depth++;
+    if(ch===")")depth--;
+    if(ch===sep&&depth===0){parts.push(cur.trim());cur="";continue;}
+    cur+=ch;
+  }
+  if(cur.trim())parts.push(cur.trim());
+  return parts;
+}
+function mapType(typeRaw,nullable,def){
+  let t=typeRaw.toLowerCase().trim();
+  let mm;
+  if(mm=t.match(/^(?:tinyint)\(1\)/))return "boolean";
+  if(mm=t.match(/^varchar\((\d+)\)/)){return mm[1]==="255"?"string":"string("+mm[1]+")";}
+  if(mm=t.match(/^char\((\d+)\)/))return "char(__LEN__)".replace("__LEN__",mm[1]);
+  if(/^text/.test(t))return "text";
+  if(/^mediumtext/.test(t))return "mediumText";
+  if(/^longtext/.test(t))return "longText";
+  if(/^bigint/.test(t))return /unsigned/.test(t)?"unsignedBigInteger":"bigInteger";
+  if(/^smallint/.test(t))return /unsigned/.test(t)?"unsignedSmallInteger":"smallInteger";
+  if(/^tinyint/.test(t))return /unsigned/.test(t)?"unsignedTinyInteger":"tinyInteger";
+  if(/^int/.test(t))return /unsigned/.test(t)?"unsignedInteger":"integer";
+  if(mm=t.match(/^decimal\((\d+)\s*,\s*(\d+)\)/))return "decimal(__P__,__S__)".replace("__P__",mm[1]).replace("__S__",mm[2]);
+  if(/^float/.test(t))return "float";
+  if(/^double/.test(t))return "double";
+  if(/^datetime/.test(t))return "dateTime";
+  if(/^timestamp/.test(t))return "timestamp";
+  if(/^date/.test(t))return "date";
+  if(/^time/.test(t))return "time";
+  if(/^json/.test(t))return "json";
+  if(mm=t.match(/^enum\(([^)]*)\)/))return "enum(__V__)".replace("__V__","["+mm[1]+"]");
+  return null;
+}
+function parseDump(text){
+  const tables=[];
+  const re=/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?\s*\(([\s\S]*?)\)\s*ENGINE/gi;
+  let m;
+  while((m=re.exec(text))){
+    tables.push({name:m[1],body:m[2]});
+  }
+  if(!tables.length){
+    // fallback: without ENGINE clause
+    const re2=/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?\s*\(([\s\S]*?)\)\s*;/gi;
+    while((m=re2.exec(text))){tables.push({name:m[1],body:m[2]});}
+  }
+  return tables;
+}
+function dumpToMigration(t){
+  const defs=splitTop(t.body,",");
+  const lines=[];
+  const fks=[];
+  const uniques=[];
+  const indexes=[];
+  let hasAutoId=false;
+  let hasCreated=false,hasUpdated=false,hasDeleted=false;
+  const skip=new Set();
+  for(const d of defs){
+    let cm=d.match(/^`(\w+)`\s+([\s\S]+)$/);
+    if(!cm){
+      if(/^PRIMARY\s+KEY/i.test(d))continue;
+      let um=d.match(/^UNIQUE\s+(?:KEY|INDEX)\s+`?\w+`?\s*\(([^)]*)\)/i);
+      if(um){uniques.push(um[1].replace(/`/g,"").trim());continue;}
+      let km=d.match(/^(?:KEY|INDEX)\s+`?\w+`?\s*\(([^)]*)\)/i);
+      if(km){indexes.push(km[1].replace(/`/g,"").trim());continue;}
+      let fm=d.match(/^(?:CONSTRAINT\s+`?\w+`?\s+)?FOREIGN\s+KEY\s*\(`?(\w+)`?\)\s*REFERENCES\s+`?(\w+)`?\s*\(`?(\w+)`?\)([\s\S]*)/i);
+      if(fm){
+        let tail="";
+        if(/ON\s+DELETE\s+CASCADE/i.test(fm[4]))tail+="->cascadeOnDelete()";
+        else if(/ON\s+DELETE\s+SET\s+NULL/i.test(fm[4]))tail+="->nullOnDelete()";
+        fks.push({col:fm[1],table:fm[2],ref:fm[3],tail:tail});
+        continue;
+      }
+      continue;
+    }
+    const col=cm[1];
+    const rest=cm[2];
+    const nullable=/NULL/.test(rest)&&!/NOT\s+NULL/i.test(rest);
+    const isAI=/AUTO_INCREMENT/i.test(rest);
+    const isPK=/PRIMARY\s+KEY/i.test(rest);
+    const uniq=/UNIQUE/i.test(rest);
+    let defM=rest.match(/DEFAULT\s+('[^']*'|"[^"]*"|[\w.]+|CURRENT_TIMESTAMP(?:\(\))?)/i);
+    if(defM&&/^null$/i.test(defM[1]))defM=null;
+    if((col==="id"||/_id$/.test(col)===false&&col==="id")&&isAI&&/^bigint/i.test(rest)){
+      hasAutoId=true;continue;
+    }
+    if(col==="created_at"&&/^timestamp|^datetime/i.test(rest)){hasCreated=true;skip.add(col);continue;}
+    if(col==="updated_at"&&/^timestamp|^datetime/i.test(rest)){hasUpdated=true;skip.add(col);continue;}
+    if(col==="deleted_at"&&/^timestamp|^datetime/i.test(rest)){hasDeleted=true;skip.add(col);continue;}
+    // foreign key columns become foreignId later
+    let mt=mapType(rest,nullable,defM);
+    if(!mt){
+      lines.push({col:col,code:"// TODO: unsupported type, fix manually: `"+col+"` "+rest.trim().split(/\s+/).slice(0,3).join(" "),raw:true});
+      continue;
+    }
+    let args="'"+col+"'";
+    let method=mt;
+    const lenM=mt.match(/^(\w+)\((\d+)\)$/);
+    if(lenM){method=lenM[1];args="'"+col+"', "+lenM[2];}
+    const decM=mt.match(/^(\w+)\((\d+),(\d+)\)$/);
+    if(decM){method=decM[1];args="'"+col+"', "+decM[2]+", "+decM[3];}
+    const enumM=mt.match(/^enum\((\[[\s\S]*\])\)$/);
+    if(enumM){method="enum";args="'"+col+"', "+enumM[1];}
+    let line="$table->"+method+"("+args+")";
+    if(nullable)line+="->nullable()";
+    if(defM&&!/CURRENT_TIMESTAMP/i.test(defM[1])){
+      let dv=defM[1].replace(/^['"]|['"]$/g,"");
+      if(/^-?\d+(\.\d+)?$/.test(dv))line+="->default("+dv+")";
+      else line+="->default('"+dv.replace(/'/g,"\\'")+"')";
+    }
+    if(uniq)line+="->unique()";
+    lines.push({col:col,code:line});
+  }
+  // rebuild with FK handling: replace matching plain columns with foreignId
+  for(const fk of fks){
+    const i=lines.findIndex(l=>l.col===fk.col);
+    const fkLine="$table->foreignId('"+fk.col+"')->nullable().__TAIL__constrained('"+fk.table+"')".replace("__TAIL__","");
+    const nl=lines[i]&&/->nullable\(\)/.test(lines[i].code);
+    const final="$table->foreignId('"+fk.col+"')"+(nl?"->nullable()":"")+"->constrained('"+fk.table+"')"+fk.tail;
+    if(i>=0)lines.splice(i,1,{col:fk.col,code:final});
+    else lines.push({col:fk.col,code:final});
+  }
+  // apply standalone UNIQUE KEY / KEY definitions
+  for(const u of uniques){
+    const i=lines.findIndex(l=>l.col===u&&!l.raw);
+    if(i>=0&&!/->unique\(\)/.test(lines[i].code))lines[i].code=lines[i].code.replace(/;?$/,"")+"->unique()";
+  }
+  for(const k of indexes){
+    if(fks.some(f=>f.col===k))continue; // FK columns get an index automatically
+    const i=lines.findIndex(l=>l.col===k&&!l.raw);
+    if(i>=0&&!/->index\(\)/.test(lines[i].code)&&!/->unique\(\)/.test(lines[i].code))lines[i].code+="->index()";
+  }
+  let out="Schema::create('"+t.name+"', function (Blueprint $table) {";
+  if(hasAutoId)out+="\n    $table->id();";
+  for(const l of lines){
+    out+=l.raw?("\n    "+l.code):("\n    "+l.code+";");
+  }
+  if(hasCreated&&hasUpdated)out+="\n    $table->timestamps();";
+  else if(hasCreated)out+="\n    $table->timestamp('created_at')->nullable();";
+  else if(hasUpdated)out+="\n    $table->timestamp('updated_at')->nullable();";
+  if(hasDeleted)out+="\n    $table->softDeletes();";
+  out+="\n});";
+  return out;
+}
+function renderSql(){
+  const text=$("sqlinp").value;
+  const out=$("sqlout");
+  out.innerHTML="";
+  if(!text.trim()){out.innerHTML='<div class="summary">Paste a MySQL dump first.</div>';return;}
+  const tables=parseDump(text);
+  if(!tables.length){
+    out.innerHTML='<div class="err-box">Found no CREATE TABLE. Make sure you are pasting a dump with complete CREATE TABLE statements.</div>';
+    return;
+  }
+  const codes=tables.map(dumpToMigration);
+  const all=codes.join("\n\n");
+  let html='<div class="summary">Converted <b>'+tables.length+'</b> table(s). Review the output before running it, especially the TODO lines.</div>';
+  if(/TODO/.test(all)){html+='<div class="warn-box">⚠️ Some types are marked TODO because they are not among the common types — fix them manually.</div>';}
+  html+='<pre class="codeout">'+esc(all)+'</pre><div class="row"><button class="ghost" onclick="copyMig()">Copy the code</button></div>';
+  out.innerHTML=html;
+  window.__mig=all;
+}
+function copyMig(){
+  navigator.clipboard.writeText(window.__mig||"").then(()=>{alert("Copied ✅");},()=>{alert("Could not copy automatically — select the text and copy it manually");});
+}
+$("sqlgo").onclick=renderSql;
+$("sqlclear").onclick=()=>{$("sqlinp").value="";$("sqlout").innerHTML="";};
+$("sqlsample").onclick=()=>{
+  $("sqlinp").value=[
+"CREATE TABLE `users` (",
+"  `id` bigint unsigned NOT NULL AUTO_INCREMENT,",
+"  `name` varchar(255) NOT NULL,",
+"  `email` varchar(255) NOT NULL,",
+"  `created_at` timestamp NULL DEFAULT NULL,",
+"  `updated_at` timestamp NULL DEFAULT NULL,",
+"  PRIMARY KEY (`id`),",
+"  UNIQUE KEY `users_email_unique` (`email`)",
+") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;",
+"",
+"CREATE TABLE `posts` (",
+"  `id` bigint unsigned NOT NULL AUTO_INCREMENT,",
+"  `user_id` bigint unsigned NOT NULL,",
+"  `title` varchar(255) NOT NULL,",
+"  `body` text,",
+"  `views` int NOT NULL DEFAULT '0',",
+"  `published` tinyint(1) NOT NULL DEFAULT '0',",
+"  `created_at` timestamp NULL DEFAULT NULL,",
+"  `updated_at` timestamp NULL DEFAULT NULL,",
+"  PRIMARY KEY (`id`),",
+"  KEY `posts_user_id_foreign` (`user_id`),",
+"  CONSTRAINT `posts_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE",
+") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;"
+  ].join("\n");
+  renderSql();
+};
+</script>
+</body></html>
