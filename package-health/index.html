@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laravel Package Health Checker: افحص حزمة Packagist | محمد هارون</title>
+<meta name="description" content="أداة Laravel مجانية: اكتب اسم حزمة Packagist وشوف صحتها — آخر إصدار، تاريخ آخر تحديث، التحميلات، الدعم، وهل متخلى عنها. البيانات من Packagist مباشرة.">
+<link rel="canonical" href="https://mohamed-haroun.github.io/laravel-dev-tools/package-health/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Laravel Package Health Checker: افحص حزمة Packagist | محمد هارون">
+<meta property="og:description" content="افحص صحة أي حزمة Packagist: آخر إصدار، آخر تحديث، التحميلات، وهل متخلى عنها. مجاني.">
+<meta property="og:url" content="https://mohamed-haroun.github.io/laravel-dev-tools/package-health/">
+<meta name="theme-color" content="#14202b">
+<style>
+:root{--ink:#14202b;--mut:#51606d;--line:#dbe3ea;--bg:#f6f8fa;--brand:#0b6b4f;--brand2:#084c38;--bad:#b42318;--badbg:#fef3f2;--ok:#067647;--okbg:#ecfdf3;--warn:#a15c07;--warnbg:#fffaeb;--info:#175cd3;--infobg:#eff8ff}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden}pre,code{overflow-wrap:anywhere}
+body{margin:0;font:17px/1.75 "Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--brand)}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px}
+header.top{background:var(--ink);color:#fff}header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+header.top a{color:#fff;text-decoration:none;font-weight:700}header.top nav a{font-weight:400;opacity:.9;margin-inline-start:16px;font-size:15px}
+.hero{background:linear-gradient(180deg,#eef6f2,#fff);padding:34px 0 14px}
+h1{font-size:28px;line-height:1.35;margin:0 0 10px}h2{font-size:22px;margin:30px 0 10px}
+.lead{color:var(--mut);margin:0 0 12px;font-size:18px}
+input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;text-align:left;background:#fbfcfd}
+.row{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}
+button{font:inherit;font-size:16px;border-radius:8px;padding:9px 20px;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;font-weight:700}
+button.ghost{background:#fff;color:var(--brand)}
+button:hover{background:var(--brand2)}button.ghost:hover{background:var(--infobg);color:var(--info)}
+.check{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
+.check.red{border-color:#fecdca;background:var(--badbg)}
+.check.yellow{border-color:#fedf89;background:var(--warnbg)}
+.check.green{border-color:#abefc6;background:var(--okbg)}
+.check .t{font-weight:700;margin-bottom:4px}
+.check pre{direction:ltr;text-align:left;background:#0f1a24;color:#d7e3ee;border-radius:8px;padding:10px 12px;font-size:13.5px;overflow-x:auto;margin:8px 0}
+.summary{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--bg)}
+table.kv{width:100%;border-collapse:collapse;margin:10px 0;font-size:15.5px}
+table.kv td{border:1px solid var(--line);padding:7px 10px}
+table.kv td:first-child{font-weight:700;width:40%}
+.en{direction:ltr;text-align:left;color:var(--mut);font-size:14px}
+.spin{color:var(--mut);font-size:15px;margin:10px 0}
+footer{background:var(--bg);border-top:1px solid var(--line);margin-top:36px;padding:22px 0 30px;color:var(--mut);font-size:15px}
+footer h2{font-size:18px;margin:0 0 8px;color:var(--ink)}
+footer ul{margin:6px 0;padding-inline-start:20px}
+.byline{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="https://mohamed-haroun.github.io/laravel-dev-tools/">محمد هارون | أدوات Laravel مجانية</a><nav><a href="../n-plus-one-detector/">كاشف N+1</a><a href="../migration-diagram/">مخطط الجداول</a><a href="../laravel-upgrade-checker/">فحص الترقية</a><a href="https://github.com/mohamed-haroun" lang="en">GitHub</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<h1>Laravel Package Health Checker</h1>
+<p class="lead">قبل ما تضيف حزمة لمشروعك، افحصها: متى آخر إصدار نزل، هل متخلى عنها، وكام واحد بيستخدمها. البيانات بتتجاب من Packagist مباشرة لحظة الفحص.</p>
+</div></section>
+<div class="wrap">
+<input type="text" id="inp" placeholder="spatie/laravel-permission" spellcheck="false">
+<div class="row">
+<button id="go">افحص الحزمة</button>
+<button class="ghost" id="s1">مثال: spatie/laravel-permission</button>
+<button class="ghost" id="s2">مثال: livewire/livewire</button>
+</div>
+<div id="out"></div>
+
+<h2>إزاي تقرأ النتيجة؟</h2>
+<p>مفيش رقم واحد يقول "الحزمة كويسة". القاعدة العملية: حزمة عليها تحميلات كتير وآخر إصدار ليها من شهور قليلة غالباً محفوظة كويس. حزمة متخلى عنها (abandoned) ابعد عنها في مشروع جديد. وحزمة آخر إصدار ليها من سنتين مش شرط تكون وحشة — ممكن تكون مستقرة — بس جرّبها على نسخة Laravel بتاعتك قبل ما تبني عليها.</p>
+<p class="en" lang="en">Free Packagist health checker by Mohamed Haroun. Type a package name to see its latest release, release recency, downloads, stars and abandoned status, fetched live from Packagist.</p>
+</div>
+</main>
+<footer><div class="wrap">
+<h2>من صنع محمد هارون</h2>
+<p>مطور Laravel backend من مصر. أدوات تانية: <a href="https://mohamed-haroun.github.io/laravel-dev-tools/">كل الأدوات</a>.</p>
+<ul>
+<li><a href="https://github.com/mohamed-haroun" lang="en">GitHub: mohamed-haroun</a></li>
+<li><a href="https://www.linkedin.com/in/mohamed-haroun-673b67122" lang="en">LinkedIn</a></li>
+<li><a href="https://mohamedharoun.gumroad.com/l/laravel-fatoora">باكدج laravel-fatoora: تكامل ZATCA المرحلة الثانية لـ Laravel</a></li>
+<li><a href="https://mohamedharoun.gumroad.com/l/matjari-laravel">Matjari: كيت متجر Laravel عربي جاهز</a></li>
+</ul>
+<p class="byline">أداة مجانية. لو وفّرت عليك وقت، شاركها مع مطور تاني.</p>
+</div></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function fmt(n){return (n??0).toLocaleString("en-US");}
+function daysSince(iso){return Math.floor((Date.now()-new Date(iso).getTime())/86400000);}
+function isStable(v){return /^v?\d+\.\d+(\.\d+)?$/.test(v);}
+function verKey(v){const m=v.match(/(\d+)\.(\d+)(?:\.(\d+))?/);return m?[+m[1],+m[2],+m[3]||0]:[0,0,0];}
+
+async function check(){
+  const out=$("out");
+  let name=$("inp").value.trim().toLowerCase();
+  out.innerHTML="";
+  name=name.replace(/^https?:\/\/packagist\.org\/packages\//,"").replace(/\/$/,"");
+  if(!/^[\w.-]+\/[\w.-]+$/.test(name)){
+    out.innerHTML='<div class="summary">اكتب اسم الحزمة بالشكل <code lang="en" dir="ltr">vendor/package</code> أو الصق لينكها على Packagist.</div>';
+    return;
+  }
+  out.innerHTML='<div class="spin">⏳ بجيب البيانات من Packagist…</div>';
+  let data;
+  try{
+    const r=await fetch("https://packagist.org/packages/"+name+".json");
+    if(r.status===404){out.innerHTML='<div class="check red"><div class="t">⛔ الحزمة مش موجودة</div>مفيش حزمة بالاسم <code lang="en" dir="ltr">'+esc(name)+"</code> على Packagist. تأكد من الاسم.</div>";return;}
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    data=await r.json();
+  }catch(e){
+    out.innerHTML='<div class="check yellow"><div class="t">⚠️ مش قادر أوصل Packagist من متصفحك</div>جرّب تاني بعد شوية، أو افتح <a href="https://packagist.org/packages/'+esc(name)+'" lang="en" dir="ltr">packagist.org/packages/'+esc(name)+'</a> بنفسك.</div>';
+    return;
+  }
+  const p=data.package;
+  if(!p){out.innerHTML='<div class="summary">رجّع Packagist رد غير متوقع.</div>';return;}
+  const versions=Object.entries(p.versions||{})
+    .filter(([v])=>isStable(v))
+    .map(([v,meta])=>({v:v,time:meta.time,require:meta.require||{}}))
+    .sort((a,b)=>{const ka=verKey(a.v),kb=verKey(b.v);for(let i=0;i<3;i++){if(ka[i]!==kb[i])return kb[i]-ka[i];}return 0;});
+  const latest=versions[0];
+  const days=latest?daysSince(latest.time):null;
+  let html='<h2 style="margin-top:18px"><code lang="en" dir="ltr">'+esc(p.name)+"</code></h2>";
+  html+='<table class="kv">';
+  if(latest)html+='<tr><td>أحدث إصدار مستقر</td><td><code lang="en" dir="ltr">'+esc(latest.v)+"</code> — "+esc(latest.time.slice(0,10))+" (من "+days+" يوم)</td></tr>";
+  html+='<tr><td>التحميلات</td><td>'+fmt(p.downloads&&p.downloads.total)+' إجمالي / '+fmt(p.downloads&&p.downloads.monthly)+" شهرياً</td></tr>";
+  html+='<tr><td>النجوم</td><td>'+fmt(p.github_stars)+" ⭐</td></tr>";
+  if(latest&&latest.require["php"])html+='<tr><td>يتطلب PHP</td><td><code lang="en" dir="ltr">'+esc(latest.require["php"])+"</code></td></tr>";
+  const lar=latest&&(latest.require["laravel/framework"]||latest.require["illuminate/support"]);
+  if(lar)html+='<tr><td>يدعم Laravel</td><td><code lang="en" dir="ltr">'+esc(lar)+"</code></td></tr>";
+  html+="</table>";
+
+  // verdicts
+  if(p.abandoned){
+    html+='<div class="check red"><div class="t">⛔ الحزمة متخلى عنها (abandoned)</div>'+(typeof p.abandoned==="string"?'المسؤول بيرشّح البديل: <code lang="en" dir="ltr">'+esc(p.abandoned)+"</code>. ":"")+"ما تبنيش عليها في مشروع جديد.</div>";
+  }
+  if(days!==null){
+    if(days<=180)html+='<div class="check green"><div class="t">✅ نشطة</div>آخر إصدار من '+days+" يوم. إيقاع تطوير كويس.</div>";
+    else if(days<=365)html+='<div class="check yellow"><div class="t">🟡 هادئة</div>آخر إصدار من '+days+" يوم. ممكن تكون مستقرة، بس راقبها.</div>";
+    else html+='<div class="check yellow"><div class="t">🟡 قديمة نسبياً</div>آخر إصدار من '+days+" يوم. جرّبها على نسخة Laravel بتاعتك قبل ما تعتمد عليها.</div>";
+  }
+  const dl=p.downloads&&p.downloads.monthly||0;
+  if(dl>50000)html+='<div class="check green"><div class="t">✅ منتشرة</div>'+fmt(dl)+" تحميل شهرياً — مجتمع كبير بيستخدمها.</div>";
+  else if(dl<1000)html+='<div class="check yellow"><div class="t">🟡 استخدام قليل</div>'+fmt(dl)+" تحميل شهرياً. مفيش مانع، بس راجع الكود والاختبارات بنفسك.</div>";
+  html+='<div class="summary">المصدر: <a href="https://packagist.org/packages/'+esc(p.name)+'" lang="en" dir="ltr">packagist.org/packages/'+esc(p.name)+'</a> — بيانات لحظة الفحص.</div>';
+  out.innerHTML=html;
+}
+$("go").onclick=check;
+$("inp").addEventListener("keydown",e=>{if(e.key==="Enter")check();});
+$("s1").onclick=()=>{$("inp").value="spatie/laravel-permission";check();};
+$("s2").onclick=()=>{$("inp").value="livewire/livewire";check();};
+</script>
+</body></html>
