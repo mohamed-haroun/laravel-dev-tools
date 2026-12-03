@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laravel N+1 Detector + Query Explainer, free | Mohamed Haroun</title>
+<meta name="description" content="Free Laravel tool: find N+1 queries in a query log or in your code, and explain any Eloquent line with the SQL it runs and the indexes it needs. Runs in your browser.">
+<link rel="canonical" href="https://mohamed-haroun.github.io/laravel-dev-tools/en/n-plus-one-detector/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Laravel N+1 Detector + Query Explainer, free | Mohamed Haroun">
+<meta property="og:description" content="Find N+1 queries and explain Eloquent lines with SQL and index tips. Free and runs in your browser.">
+<meta property="og:url" content="https://mohamed-haroun.github.io/laravel-dev-tools/en/n-plus-one-detector/">
+<link rel="alternate" hreflang="ar" href="https://mohamed-haroun.github.io/laravel-dev-tools/n-plus-one-detector/">
+<link rel="alternate" hreflang="en" href="https://mohamed-haroun.github.io/laravel-dev-tools/en/n-plus-one-detector/">
+<meta name="theme-color" content="#14202b">
+<style>
+:root{--ink:#14202b;--mut:#51606d;--line:#dbe3ea;--bg:#f6f8fa;--brand:#0b6b4f;--brand2:#084c38;--bad:#b42318;--badbg:#fef3f2;--ok:#067647;--okbg:#ecfdf3;--warn:#a15c07;--warnbg:#fffaeb;--info:#175cd3;--infobg:#eff8ff}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden}pre,code{overflow-wrap:anywhere}
+body{margin:0;font:17px/1.75 "Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--brand)}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px}
+header.top{background:var(--ink);color:#fff}header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+header.top a{color:#fff;text-decoration:none;font-weight:700}header.top nav a{font-weight:400;opacity:.9;margin-inline-start:16px;font-size:15px}
+.hero{background:linear-gradient(180deg,#eef6f2,#fff);padding:34px 0 14px}
+h1{font-size:28px;line-height:1.35;margin:0 0 10px}h2{font-size:22px;margin:30px 0 10px}
+.lead{color:var(--mut);margin:0 0 12px;font-size:18px}
+.privacy{display:inline-block;background:var(--okbg);color:var(--ok);border:1px solid #abefc6;border-radius:8px;padding:6px 12px;font-size:15px;margin:4px 0 8px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:18px 0 14px;flex-wrap:wrap}
+.tab{font:inherit;font-size:16px;border:1px solid var(--line);border-bottom:0;background:var(--bg);padding:9px 18px;border-radius:8px 8px 0 0;cursor:pointer;color:var(--mut)}
+.tab[aria-selected=true]{background:#fff;color:var(--ink);font-weight:700;position:relative;top:1px}
+textarea{width:100%;min-height:220px;border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;text-align:left;background:#fbfcfd}
+input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;text-align:left;background:#fbfcfd}
+.row{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}
+button{font:inherit;font-size:16px;border-radius:8px;padding:9px 20px;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;font-weight:700}
+button.ghost{background:#fff;color:var(--brand)}
+button:hover{background:var(--brand2)}button.ghost:hover{background:var(--infobg);color:var(--info)}
+.tab:hover{background:var(--infobg)}
+.finding{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
+.finding.high{border-color:#fecdca;background:var(--badbg)}
+.finding.med{border-color:#fedf89;background:var(--warnbg)}
+.finding .head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.badge{font-size:14px;font-weight:700;border-radius:20px;padding:2px 12px}
+.finding.high .badge{background:#b42318;color:#fff}
+.finding.med .badge{background:#a15c07;color:#fff}
+.finding pre,.block pre{direction:ltr;text-align:left;background:#0f1a24;color:#d7e3ee;border-radius:8px;padding:10px 12px;font-size:13.5px;overflow-x:auto;margin:8px 0}
+.finding .fix{background:var(--okbg);border:1px solid #abefc6;border-radius:8px;padding:10px 12px;font-size:15px}
+.block{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
+.block h3{margin:0 0 8px;font-size:17px}
+.tip{border:1px solid #fedf89;background:var(--warnbg);color:#7a4b06;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:15px}
+.good{border:1px solid #abefc6;background:var(--okbg);color:var(--ok);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:15px}
+.summary{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--bg)}
+.ok-box{border:1px solid #abefc6;background:var(--okbg);color:var(--ok);border-radius:12px;padding:14px 16px;margin:14px 0;font-weight:700}
+.ar{direction:rtl;text-align:right;color:var(--mut);font-size:14px}
+footer{background:var(--bg);border-top:1px solid var(--line);margin-top:36px;padding:22px 0 30px;color:var(--mut);font-size:15px}
+footer h2{font-size:18px;margin:0 0 8px;color:var(--ink)}
+footer ul{margin:6px 0;padding-inline-start:20px}
+.byline{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="https://mohamed-haroun.github.io/laravel-dev-tools/en/">Mohamed Haroun | Free Laravel Tools</a><nav><a href="../migration-diagram/">Migration Diagram</a><a href="../laravel-upgrade-checker/">Upgrade Checker</a><a href="../package-health/">Package Health</a><a href="../../n-plus-one-detector/" hreflang="ar" lang="ar">العربية</a><a href="https://github.com/mohamed-haroun">GitHub</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<h1>Laravel N+1 Detector and Query Explainer</h1>
+<p class="lead">Two tabs in one tool: the first finds N+1 in a query log or in your code, the second explains any Eloquent line with the SQL Laravel actually runs.</p>
+<p class="privacy">🔒 The analysis runs inside your browser. Your code is never sent to a server.</p>
+</div></section>
+<div class="wrap">
+<div class="tabs" role="tablist">
+<button class="tab" id="tab1" role="tab" aria-selected="true" onclick="showTab(1)">🔍 N+1 Detector</button>
+<button class="tab" id="tab2" role="tab" aria-selected="false" onclick="showTab(2)">💡 Eloquent Query Explainer</button>
+</div>
+
+<section id="panel1">
+<textarea id="inp" placeholder="Paste your query log or PHP code here..." spellcheck="false"></textarea>
+<div class="row">
+<button id="go">Analyze</button>
+<button class="ghost" id="sampleLog">Try a query log example</button>
+<button class="ghost" id="sampleCode">Try a code example</button>
+<button class="ghost" id="clear">Clear</button>
+</div>
+<div id="out"></div>
+<h2>What is N+1 anyway?</h2>
+<p>When you fetch a list of items (say 100 posts) and then, inside a loop, touch a relation on each item (<code>$post-&gt;user-&gt;name</code>), Laravel runs one query for the posts plus one query per post to fetch its author. That is 101 queries instead of 2. The fix: <code>Post::with('user')-&gt;get()</code>, which runs just 2 queries no matter how many posts there are.</p>
+<p>This tool is a first-pass check: it compares the shape of queries after masking their values, so if the same query repeats many times it is probably N+1. Final confirmation comes after adding eager loading and comparing the query count.</p>
+</section>
+
+<section id="panel2" hidden>
+<input type="text" id="qinp" placeholder="User::where('active', 1)->with('posts')->orderBy('name')->paginate(15)" spellcheck="false">
+<div class="row">
+<button id="qgo">Explain</button>
+<button class="ghost" id="s1">Example 1: filter + eager load</button>
+<button class="ghost" id="s2">Example 2: paginate</button>
+<button class="ghost" id="s3">Example 3: withCount</button>
+</div>
+<div id="qout"></div>
+<h2>The limits of the explainer</h2>
+<p>The explainer gives you a <b>simplified approximation</b> of the SQL so you understand what is happening; it is not a replacement for the official tools. For exact numbers use Laravel Debugbar or Telescope or <code>DB::listen</code> on your project. It understands the common methods: <code>where, orWhere, whereIn, whereNull, whereNotNull, whereDate, with, withCount, orderBy, latest, oldest, limit, take, skip, select, get, first, find, findOrFail, paginate, simplePaginate, count, exists, pluck</code>.</p>
+</section>
+
+<p class="ar" lang="ar">كاشف N+1 وشارح استعلامات Eloquent مجاني من محمد هارون. ألصق query log أو كود فيه لوب أو سلسلة Eloquent؛ وخد نتائج الاستعلامات المتكررة مع حلول eager loading وSQL تقريبي وعدد الاستعلامات ونصائح الـ indexes. يعمل بالكامل داخل متصفحك.</p>
+</div>
+</main>
+<footer><div class="wrap">
+<h2>Made by Mohamed Haroun</h2>
+<p>A Laravel backend developer from Egypt. More tools: <a href="https://mohamed-haroun.github.io/laravel-dev-tools/en/">all the tools</a>.</p>
+<ul>
+<li><a href="https://github.com/mohamed-haroun">GitHub: mohamed-haroun</a></li>
+<li><a href="https://www.linkedin.com/in/mohamed-haroun-673b67122">LinkedIn</a></li>
+<li><a href="https://mohamedharoun.gumroad.com/l/laravel-fatoora">laravel-fatoora package: ZATCA phase-2 e-invoicing for Laravel</a></li>
+<li><a href="https://mohamedharoun.gumroad.com/l/matjari-laravel">Matjari: a ready Arabic Laravel store kit</a></li>
+</ul>
+<p class="byline">A free tool. If it saves you time, share it with another developer.</p>
+</div></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function showTab(n){
+  $("panel1").hidden=n!==1;$("panel2").hidden=n!==2;
+  $("tab1").setAttribute("aria-selected",n===1?"true":"false");
+  $("tab2").setAttribute("aria-selected",n===2?"true":"false");
+  if(location.hash==="#explainer"&&n!==2){history.replaceState(null,"","#explainer");}
+}
+if(location.hash==="#explainer")showTab(2);
+
+/* ---------- Tab 1: N+1 detector ---------- */
+function normalizeSql(q){
+  return q.toLowerCase()
+    .replace(/\((?:\s*\d+(?:\.\d+)?\s*(?:ms|s)\s*\)?)/g,"")
+    .replace(/'[^']*'/g,"?")
+    .replace(/"[^"]*"/g,"?")
+    .replace(/\b\d+(?:\.\d+)?\b/g,"?")
+    .replace(/\s+/g," ")
+    .trim();
+}
+function extractQueries(text){
+  const out=[];
+  for(const raw of text.split(/\r?\n/)){
+    const m=raw.match(/\b(select|insert|update|delete)\b[\s\S]*/i);
+    if(!m)continue;
+    let q=m[0].replace(/\s*[\(\[]?\s*\d+(?:\.\d+)?\s*ms\s*[\)\]]?\s*$/i,"").trim();
+    if(q.length<12)continue;
+    out.push(q);
+  }
+  return out;
+}
+function guessRelation(norm){
+  const from=norm.match(/\bfrom\s+`?(\w+)`?/);
+  const wh=norm.match(/\bwhere\s+`?(\w+?)_id`?\s*(?:=|in)/);
+  if(wh){return {rel:wh[1],target:wh[1]+"s"};}
+  if(from){return {rel:null,target:from[1]};}
+  return {rel:null,target:null};
+}
+function analyzeLog(text){
+  const qs=extractQueries(text);
+  if(!qs.length)return null;
+  const groups=new Map();
+  for(const q of qs){
+    const n=normalizeSql(q);
+    if(!groups.has(n))groups.set(n,{count:0,example:q,norm:n});
+    groups.get(n).count++;
+  }
+  return {total:qs.length,groups:[...groups.values()].sort((a,b)=>b.count-a.count)};
+}
+function analyzeCode(text){
+  const findings=[];
+  const hasLoop=/\b(foreach|for|while)\s*\(|->each\s*\(/.test(text);
+  if(!hasLoop)return {findings:[],hasLoop:false};
+  const chains=new Map();
+  let m;
+  const reChain=/\$(\w+)->(\w+)->(\w+)/g;
+  while((m=reChain.exec(text))){
+    const key="$"+m[1]+"->"+m[2];
+    if(!chains.has(key))chains.set(key,{count:0,rel:m[2]});
+    chains.get(key).count++;
+  }
+  for(const [k,v] of chains){
+    findings.push({kind:"chain",rel:v.rel,example:k+"->…",count:v.count,
+      fix:"If this line sits inside a loop, this is classic N+1. The fix: load the relation once before the loop."});
+  }
+  const reQ=/::(find|findOrFail|where|first|firstOrFail|firstOrCreate|updateOrCreate)\s*\(/g;
+  let qcount=0;
+  while((m=reQ.exec(text))){qcount++;}
+  if(qcount>0){
+    findings.push({kind:"query",count:qcount,
+      fix:"There is a query inside a loop. Move it out: collect the ids into an array and use whereIn once, or use with for the relations."});
+  }
+  return {findings,hasLoop:true};
+}
+function fixSnippet(norm){
+  const g=guessRelation(norm);
+  if(g.rel){
+    return "You are probably rendering the '"+g.rel+"' relation inside a loop. The fix is eager loading:\n\n// Instead of:\n$items = Item::all();\n\n// do:\n$items = Item::with('"+g.rel+"')->get();\n\n// and if the relation itself has a relation:\n$items = Item::with('"+g.rel+".profile')->get();";
+  }
+  if(g.target){
+    return "The same query on the '"+g.target+"' table repeated many times. Look for a loop in the code that touches a relation, and fix it with with() or whereIn().";
+  }
+  return "A repeated query. Look for a loop around it and think about eager loading or combining the queries into one whereIn.";
+}
+function render(){
+  const text=$("inp").value;
+  const out=$("out");
+  out.innerHTML="";
+  if(!text.trim()){out.innerHTML='<div class="summary">Paste a query log or some code first.</div>';return;}
+  const logRes=analyzeLog(text);
+  if(logRes){
+    let html='<div class="summary">Total queries: <b>'+logRes.total+'</b> — distinct shapes: <b>'+logRes.groups.length+'</b>. ';
+    if(logRes.total>logRes.groups.length*3){html+="The repetition ratio is high: some queries run with the same shape many times.";}
+    html+="</div>";
+    let flagged=0;
+    for(const g of logRes.groups){
+      if(g.count<2)continue;
+      flagged++;
+      const sev=g.count>=5?"high":"med";
+      const label=g.count>=5?("Probably N+1 — repeated "+g.count+" times"):("Repeated "+g.count+" times — review it");
+      html+='<div class="finding '+sev+'"><div class="head"><span class="badge">'+label+'</span></div>'
+        +"<pre>"+esc(g.example)+"</pre>"
+        +'<div class="fix"><b>Suggested fix:</b><pre>'+esc(fixSnippet(g.norm))+"</pre></div></div>";
+    }
+    if(!flagged){
+      html+='<div class="ok-box">✅ No clearly repeated query. The query shapes look healthy from the N+1 side.</div>';
+    }
+    out.innerHTML=html;
+    return;
+  }
+  const codeRes=analyzeCode(text);
+  if(codeRes.hasLoop&&codeRes.findings.length){
+    let html='<div class="summary">Found a loop in the code with '+codeRes.findings.length+" point(s) to review:</div>";
+    for(const f of codeRes.findings){
+      const ex=f.example?("\n// From your code: "+f.example):"";
+      html+='<div class="finding high"><div class="head"><span class="badge">Possible N+1</span></div>'
+        +"<pre>"+esc((f.kind==="chain"?"// Relation access inside a loop":"// Query inside a loop")+ex)+"</pre>"
+        +'<div class="fix"><b>Suggested fix:</b><pre>'+esc(f.fix+(f.rel?("\n\n// If the relation is called "+f.rel+":\n$items = Item::with('"+f.rel+"')->get();"):""))+"</pre></div></div>";
+    }
+    out.innerHTML=html;
+    return;
+  }
+  if(codeRes.hasLoop){
+    out.innerHTML='<div class="ok-box">✅ Found a loop, but no clear relation access or queries inside it.</div>';
+  }else{
+    out.innerHTML='<div class="summary">Not clear whether this is a query log or code with a loop. Paste SQL lines from the log, or PHP code with a foreach.</div>';
+  }
+}
+$("go").onclick=render;
+$("clear").onclick=()=>{$("inp").value="";$("out").innerHTML="";};
+$("sampleLog").onclick=()=>{
+  $("inp").value=[
+"select * from `posts` where `published` = 1 order by `created_at` desc limit 20 (2.1ms)",
+"select * from `users` where `id` = 4 limit 1 (0.6ms)",
+"select * from `users` where `id` = 9 limit 1 (0.5ms)",
+"select * from `users` where `id` = 4 limit 1 (0.4ms)",
+"select * from `users` where `id` = 12 limit 1 (0.5ms)",
+"select * from `users` where `id` = 7 limit 1 (0.4ms)",
+"select * from `users` where `id` = 9 limit 1 (0.5ms)",
+"select * from `users` where `id` = 3 limit 1 (0.6ms)",
+"select * from `categories` where `id` = 2 limit 1 (0.4ms)",
+"select * from `users` where `id` = 21 limit 1 (0.5ms)"
+  ].join("\n");
+  render();
+};
+$("sampleCode").onclick=()=>{
+  $("inp").value=[
+"$posts = Post::latest()->get();",
+"foreach ($posts as $post) {",
+"    echo $post->user->name;",
+"    echo $post->category->title;",
+"}"
+  ].join("\n");
+  render();
+};
+
+/* ---------- Tab 2: Eloquent explainer ---------- */
+function snake(s){return s.replace(/([a-z0-9])([A-Z])/g,"$1_$2").toLowerCase();}
+function plural(s){
+  if(/ss$/.test(s))return s+"es";
+  if(/s$/.test(s))return s;
+  if(/y$/.test(s)&&!/[aeiou]y$/.test(s))return s.slice(0,-1)+"ies";
+  if(/(x|z|ch|sh)$/.test(s))return s+"es";
+  return s+"s";
+}
+function splitArgs(s){
+  const parts=[];let depth=0,cur="",q=null;
+  for(const ch of s){
+    if(q){cur+=ch;if(ch===q)q=null;continue;}
+    if(ch==="'"||ch==='"'){q=ch;cur+=ch;continue;}
+    if(ch==="("||ch==="[")depth++;
+    if(ch===")"||ch==="]")depth--;
+    if(ch===","&&depth===0){parts.push(cur.trim());cur="";continue;}
+    cur+=ch;
+  }
+  if(cur.trim())parts.push(cur.trim());
+  return parts;
+}
+function sqlVal(v){
+  v=v.trim();
+  if(/^['"]/.test(v))return v.replace(/^"/,"'").replace(/"$/,"'");
+  if(/^(true|false)$/i.test(v))return v.toLowerCase()==="true"?"1":"0";
+  if(/^null$/i.test(v))return "NULL";
+  return v;
+}
+function colName(a){return a.replace(/^['"]|['"]$/g,"");}
+function parseChain(code){
+  code=code.trim().replace(/;$/,"");
+  const mm=code.match(/^(?:\\?App\\Models\\)?([A-Z]\w*)\s*::\s*([\s\S]+)$/);
+  if(!mm)return null;
+  const model=mm[1];
+  const rest=mm[2];
+  const calls=[];
+  const re=/(?:^|->)\s*(\w+)\s*\(((?:[^()]|\([^()]*\))*)\)/g;
+  let m;
+  while((m=re.exec(rest))){calls.push({name:m[1],args:m[2].trim()});}
+  if(!calls.length)return null;
+  return {model,calls};
+}
+function explain(code){
+  const p=parseChain(code);
+  if(!p)return null;
+  const model=p.model;
+  const table=plural(snake(p.model));
+  let cols="*", wheres=[], ors=[], orders=[], limitN=null, offsetN=null;
+  let withs=[], withCounts=[], terminal=null, notes=[], tips=[], goods=[];
+  let whereIdx=new Set(), orderIdx=new Set();
+  for(const c of p.calls){
+    const a=c.args?splitArgs(c.args):[];
+    switch(c.name){
+      case "query": break;
+      case "select": cols=a.map(colName).join(", ");break;
+      case "where":
+        if(a.length===1){wheres.push(a[0]);break;}
+        if(a.length===2){wheres.push("`"+colName(a[0])+"` = "+sqlVal(a[1]));whereIdx.add(colName(a[0]));break;}
+        wheres.push("`"+colName(a[0])+"` "+a[1]+" "+sqlVal(a[2]));whereIdx.add(colName(a[0]));break;
+      case "orWhere":
+        if(a.length===2){ors.push("`"+colName(a[0])+"` = "+sqlVal(a[1]));whereIdx.add(colName(a[0]));}
+        else if(a.length===3){ors.push("`"+colName(a[0])+"` "+a[1]+" "+sqlVal(a[2]));whereIdx.add(colName(a[0]));}
+        break;
+      case "whereIn": wheres.push("`"+colName(a[0])+"` IN ("+(a[1]||"...")+")");whereIdx.add(colName(a[0]));break;
+      case "whereNull": wheres.push("`"+colName(a[0])+"` IS NULL");whereIdx.add(colName(a[0]));break;
+      case "whereNotNull": wheres.push("`"+colName(a[0])+"` IS NOT NULL");whereIdx.add(colName(a[0]));break;
+      case "whereDate": wheres.push("DATE(`"+colName(a[0])+"`) = "+sqlVal(a[a.length-1]));tips.push("whereDate wraps the column in a DATE() function, so a plain index on '"+colName(a[0])+"' will not be used with lots of data. Consider a separate date column or a range on a datetime.");break;
+      case "orderBy": orders.push("`"+colName(a[0])+"` "+(a[1]?colName(a[1]):"asc"));orderIdx.add(colName(a[0]));break;
+      case "latest": orders.push("`"+(a[0]?colName(a[0]):"created_at")+"` desc");orderIdx.add(a[0]?colName(a[0]):"created_at");break;
+      case "oldest": orders.push("`"+(a[0]?colName(a[0]):"created_at")+"` asc");orderIdx.add(a[0]?colName(a[0]):"created_at");break;
+      case "limit": case "take": limitN=a[0]||"n";break;
+      case "skip": case "offset": offsetN=a[0]||"n";break;
+      case "with": for(const w of a){withs.push(colName(w).split(":")[0].split(".")[0]);}break;
+      case "withCount": for(const w of a){withCounts.push(colName(w));}break;
+      case "get": terminal="get";break;
+      case "first": terminal="first";limitN=limitN||"1";break;
+      case "find": terminal="find";wheres.push("`id` = "+sqlVal(a[0]||"?"));limitN="1";break;
+      case "findOrFail": terminal="findOrFail";wheres.push("`id` = "+sqlVal(a[0]||"?"));limitN="1";break;
+      case "paginate": terminal="paginate";limitN=a[0]||"15";break;
+      case "simplePaginate": terminal="simplePaginate";limitN=a[0]||"15";break;
+      case "count": terminal="count";break;
+      case "exists": terminal="exists";break;
+      case "pluck": cols="`"+colName(a[0]||"id")+"`";terminal="pluck";break;
+      case "all": terminal="all";break;
+      default: notes.push("The method '"+c.name+"' is not among the ones the tool understands, so it was ignored in this approximation.");
+    }
+  }
+  let sql;
+  if(terminal==="count"){sql="SELECT COUNT(*) FROM `"+table+"`";}
+  else if(terminal==="exists"){sql="SELECT EXISTS(SELECT 1 FROM `"+table+"`"+(wheres.length?" WHERE "+wheres.join(" AND "):"")+")";}
+  else{
+    sql="SELECT "+cols;
+    if(withCounts.length){
+      for(const wc of withCounts){
+        const rt=plural(snake(wc));
+        sql+=",\n  (SELECT COUNT(*) FROM `"+rt+"` WHERE `"+rt+"`.`"+snake(model)+"_id` = `"+table+"`.`id`) AS `"+wc+"_count`";
+      }
+    }
+    sql+=" FROM `"+table+"`";
+  }
+  const allW=[...wheres];
+  if(ors.length)allW.push("("+ors.join(" OR ")+")");
+  if(terminal!=="exists"&&allW.length)sql+=" WHERE "+allW.join(" AND ");
+  if(orders.length)sql+=" ORDER BY "+orders.join(", ");
+  if(limitN)sql+=" LIMIT "+limitN;
+  if(offsetN)sql+=" OFFSET "+offsetN;
+  const eagerQueries=[];
+  for(const rel of withs){
+    const rt=plural(snake(rel));
+    eagerQueries.push("SELECT * FROM `"+rt+"` WHERE `"+rt+"`.`"+snake(model)+"_id` IN (1, 2, 3, ...)");
+  }
+  let qcount=1+eagerQueries.length;
+  if(terminal==="paginate")qcount+=1;
+  if(terminal==="paginate"){notes.push("paginate runs an extra COUNT query to compute the page count. If you do not need the total, use simplePaginate.");}
+  if(withs.length){goods.push("with('"+withs.join("', '")+"') runs one query per relation instead of one query per record. This is the correct fix against N+1.");}
+  if(!withs.length&&terminal==="get"){notes.push("If you will render these records' relations in a loop afterwards, you will hit N+1. Add with() for the relations you need.");}
+  const idxCols=[...whereIdx];
+  const ordCols=[...orderIdx];
+  if(idxCols.length||ordCols.length){
+    let msg="Columns used in filtering/ordering: "+[...idxCols,...ordCols].map(c=>"'"+c+"'").join(", ")+". ";
+    msg+="If the table is large, an index on "+(idxCols.length?("`"+idxCols.join("` + `")+"`"):"")+(idxCols.length&&ordCols.length?" with ":"")+(ordCols.length?("`"+ordCols.join("` + `")+"`"):"")+" will make the query noticeably faster. Mind the column order in a composite index: filtering first, then ordering.";
+    tips.push(msg);
+  }
+  if(!wheres.length&&!["find","findOrFail"].includes(terminal)&&terminal!=="count"&&terminal!=="exists"){
+    notes.push("No WHERE: the query fetches the whole table. If the table is large, use paginate or chunk instead of get().");
+  }
+  return {model,table,sql,eagerQueries,qcount,notes,tips,goods,terminal,withs};
+}
+function renderExplain(){
+  const code=$("qinp").value;
+  const out=$("qout");
+  out.innerHTML="";
+  if(!code.trim()){out.innerHTML='<div class="summary">Type an Eloquent line first.</div>';return;}
+  const r=explain(code);
+  if(!r){out.innerHTML='<div class="summary">Could not parse this line. It has to start with the model name followed by ::, e.g. <code>Post::where(\'published\', 1)-&gt;get()</code></div>';return;}
+  let html='<div class="summary">Model: <b>'+esc(r.model)+'</b> — table: <b>'+esc(r.table)+'</b> — actual query count: <b>'+r.qcount+"</b></div>";
+  html+='<div class="block"><h3>Main query (approximate)</h3><pre>'+esc(r.sql)+"</pre></div>";
+  for(const q of r.eagerQueries){
+    html+='<div class="block"><h3>Eager-loading query</h3><pre>'+esc(q)+"</pre></div>";
+  }
+  for(const g of r.goods)html+='<div class="good">✅ '+esc(g)+"</div>";
+  for(const n of r.notes)html+='<div class="summary">ℹ️ '+esc(n)+"</div>";
+  for(const t of r.tips)html+='<div class="tip">💡 '+esc(t)+"</div>";
+  out.innerHTML=html;
+}
+$("qgo").onclick=renderExplain;
+$("qinp").addEventListener("keydown",e=>{if(e.key==="Enter")renderExplain();});
+$("s1").onclick=()=>{$("qinp").value="Post::where('published', 1)->with('user', 'comments')->latest()->get()";renderExplain();};
+$("s2").onclick=()=>{$("qinp").value="User::where('active', 1)->orderBy('name')->paginate(15)";renderExplain();};
+$("s3").onclick=()=>{$("qinp").value="Category::withCount('products')->get()";renderExplain();};
+</script>
+</body></html>
